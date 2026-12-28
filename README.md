@@ -63,6 +63,7 @@
 - **iOS / iPadOS 27.0 – 27.2.1**、**27.3 beta 1**（`worse_query` 原生通道，完整支持所有功能，包括 `MobileGestalt` 读取与安全写入）
 - **iOS / iPadOS 27.3 beta 2+**、**27.3 正式版 / 27.3.x**、**27.4 beta**（自动切换 **Splork (hotd0g)** 兼容通道，支持 `MobileGestalt` 读写与 `/var/mobile` 应用数据、共享组及媒体目录访问；其他非 `MobileGestalt` 的 `/var/containers` 系统或安装包目录暂不支持）
   - ⚠️ **签名要求**：侧载签名时请确保保留至少一个有效 `App Group` 权限；在 `27.3+`（或访问 `/var/mobile/Library`）时需保留系统自带「快捷指令」App 且签名需包含 `Siri` 权限（SideStore / AltStore / Feather 个人免费 Apple ID 自签默认支持；使用全能签 / 轻松签 / LCSign 证书签名时，请点击展开 `Bundle Identifier` 并勾选 **「使用证书 Bundle ID」** 以启用显式描述文件权限，否则会因通配符无 Siri 权限报 `NSCocoaErrorDomain 4097`）。
+  - ⚠️ **iCloud 云盘要求（`27.3+` 报 `-7` 排障）**：若签名已包含 `App Group` 与 `Siri` 权限仍报 `-7`（日志出现 `carrier bootstrap bookmark unavailable: NSCocoaErrorDomain 260` 与 `blob=synthetic`），通常是手机未开启 iCloud 云盘导致缺少 `Mobile Documents` 书签目录。请前往 `设置 > Apple 账户 > iCloud` 开启 **「iCloud 云盘」**，再打开一次系统「文件」App 进入「iCloud 云盘」，强退重开 Erosion-CN 等待约 60 秒后重试（详见 [#136](https://github.com/Kianuni/Erosion-CN/issues/136)）。
   - ⚠️ **LiveContainer**：`27.3+` 上当前活跃容器受保护，若需在 LiveContainer 内运行，请额外准备一个空的备用 `App Group`。
   - ⚠️ **国行生成式功能限制（`27.3 beta 1` 及 `27.3 正式版`）**：写入与绝大多数功能正常，但国行（`CH/A`）硬件上**照片「高质量消除 / 扩图 / 重构」、相机 `SIRI` 等生成式云端功能会被系统本地拦截或切换为本土千问策略**（日志：`Eligibility returned no CN region policy on a CH region code device`），改 `MobileGestalt` 无法绕过，详见 FAQ Q6「情况 C」。需要这些功能请留在 / 降回 `27.2.x`。
 - **iOS / iPadOS 26.0 – 26.7.2**（部分支持：可使用锁屏壁纸、拨号键盘美化、锁屏底部签名文字与部分容器浏览；受底层沙盒限制，iOS 26 不支持写入系统 `MobileGestalt`）；**26.7.3+** 的沙盒访问同样自动切换至 Splork 通道。
