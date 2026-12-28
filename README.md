@@ -51,7 +51,7 @@
 
 > 📜 完整的技术改进说明与版本历史见 [CHANGELOG.md](./CHANGELOG.md)，各版本发布说明见 [Releases](https://github.com/Kianuni/Erosion-CN/releases)。  
 > 📖 外部独立底层架构解析：[《从 worse_query 逃逸到 MobileGestalt 运行时重构：深入 Erosion-CN 的防白苹果原位写入、双重金库与国行底层解锁架构》](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)  
-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软/搜狗双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)）。
+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)**，1:1 原生手感，支持 26 键全拼与一笔滑行、纯英文离线补全纠错、原生双行九宫格 9 键及小鹤/自然码/微软/搜狗双拼，只读 `mmap` 挂载 55.6 万词白霜 + 万象离线语法包，安装包不含任何联网代码（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)）。
 
 ---
 
@@ -228,7 +228,7 @@ chmod +x ipabuild.sh
 | **[Cutlo](https://github.com/Kianuni/Cutlo)** | 极简（`476 KB` DMG / `< 1 MB`）、App Sandbox 物理零联网的原生 macOS 截图工具，支持端侧离线识别敏感信息与内部像素物理清零防大模型还原打码 | macOS 14.0+ 日常截图 / 分享前敏感信息防还原脱敏 |
 | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% 只读开源的沙盒越权检测、侧载 IPA 安全审查与固件 CVE 防护工具 | iOS / iPadOS 26.2+ – 27.x 侧载排雷与设备自检 |
 | **[Camlo](https://github.com/Kianuni/Camlo)** | **Camlo · 开幕** — 免电脑一键换上滑动解锁变身、裸眼 3D 与动态锁屏壁纸，让 iPhone 锁屏活起来 | iOS / iPadOS 26 – 27 个性化锁屏美化 |
-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软/搜狗双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、纯英文离线补全纠错、原生双行九宫格 9 键及小鹤/自然码/微软/搜狗双拼，只读 `mmap` 挂载 55.6 万词白霜 + 万象离线语法包久用不闪退，安装包不含联网代码（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
 | **[Enkard](https://github.com/Kianuni/Enkard)** | 纯离线、零云同步、绑定 Apple Secure Enclave 硬件安全芯片的 iPhone 银行级加密卡包 | 个人隐私卡券 / 敏感凭据本地加密收纳 |
 
 ---
