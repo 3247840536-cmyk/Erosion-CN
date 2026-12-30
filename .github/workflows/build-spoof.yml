@@ -1,0 +1,42 @@
+name: Build Spoof IPA
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-spoof.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Apply model-spoof overlay
+        run: |
+          curl -L --fail -o /tmp/spoof_overlay.zip "https://aka.doubaocdn.com/s/BjAWZdDXH7"
+          unzip -o /tmp/spoof_overlay.zip -d .
+
+      - name: Build unsigned IPA
+        run: |
+          chmod +x ipabuild.sh
+          ./ipabuild.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Erosion-CN-IPA
+          path: Erosion_*.ipa
+
+      - name: Publish Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IPA=$(ls Erosion_*.ipa | head -n1)
+          gh release delete model-spoof-v1 --yes --cleanup-tag || true
+          gh release create model-spoof-v1 "$IPA" --title "机型伪装 v1.0.20" --notes "首屏两档机型伪装：识别为 iPad（iPad16,3）/ 识别为 iPhone Duo（iPhone19,4），可一键恢复原厂机型。基于 Erosion-CN 1.0.19（GPL-3.0）。"
